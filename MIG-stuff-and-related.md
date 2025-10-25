@@ -27,6 +27,8 @@ vbios_version
 
 ### Helpers
 
+#### `nvcnt`: run command in MIG manager pod (GPU Operator operand)
+
 ```bash
 # Note(JP): run cmd in nvidia-mig-manager pod because that one has highest
 # privileges. I use this for example to run `nvcnt gb-nvl-027-compute06
