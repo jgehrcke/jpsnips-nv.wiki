@@ -23,6 +23,20 @@ vbios_version
 97.00.B9.00.22
 ```
 
+#### List all MIG devices 
+
+```
+$ nvcnt gb-nvl-027-compute06 nvidia-smi mig -lgi
+Executing on pod nvidia-mig-manager-rwvzj (node: gb-nvl-027-compute06)...
+Defaulted container "nvidia-mig-manager" out of: nvidia-mig-manager, toolkit-validation (init)
++---------------------------------------------------------+
+| GPU instances:                                          |
+| GPU   Name               Profile  Instance   Placement  |
+|                            ID       ID       Start:Size |
+|=========================================================|
+|   0  MIG 1g.24gb           19        7          0:1     |
++---------------------------------------------------------+
+```
 
 
 ### Helpers
