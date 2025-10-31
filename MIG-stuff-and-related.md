@@ -16,7 +16,7 @@ Defaulted container "nvidia-mig-manager" out of: nvidia-mig-manager, toolkit-val
 ##### Destroy all MIG devices
 
 ```
-$ nvcnt gb-nvl-027-compute06 bash -c 'nvidia-smi mig -dci && nvidia-smi mig -dgi'
+$ nvcnt gb-nvl-027-compute06 sh -c 'nvidia-smi mig -dci && nvidia-smi mig -dgi'
 Executing on pod nvidia-mig-manager-dg8ss (node: gb-nvl-027-compute06)...
 Defaulted container "nvidia-mig-manager" out of: nvidia-mig-manager, toolkit-validation (init)
 Successfully destroyed compute instance ID  0 from GPU  0 GPU instance ID 13
