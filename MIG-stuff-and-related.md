@@ -1,3 +1,29 @@
+##### Show MIG mode status for each GPU
+
+```
+$ nvcnt gb-nvl-027-compute07 sh -c 'nvidia-smi --query-gpu=index,mig.mode.current --format=csv'
+Executing on pod nvidia-mig-manager-zz5h8 (node: gb-nvl-027-compute07)...
+Defaulted container "nvidia-mig-manager" out of: nvidia-mig-manager, toolkit-validation (init)
+index, mig.mode.current
+0, Enabled
+1, Disabled
+2, Disabled
+3, Disabled
+```
+
+#### Disable MIG mode for all GPUs
+
+```
+$ nvcnt gb-nvl-027-compute07 sh -c 'nvidia-smi -i 0,1,2,3 -mig 0'
+Executing on pod nvidia-mig-manager-8c9kz (node: gb-nvl-027-compute07)...
+Defaulted container "nvidia-mig-manager" out of: nvidia-mig-manager, toolkit-validation (init)
+Disabled MIG Mode for GPU 00000008:01:00.0
+Disabled MIG Mode for GPU 00000009:01:00.0
+Disabled MIG Mode for GPU 00000018:01:00.0
+Disabled MIG Mode for GPU 00000019:01:00.0
+All done.
+```
+
 ##### List all MIG devices 
 
 ```
