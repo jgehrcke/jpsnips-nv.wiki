@@ -98,7 +98,7 @@ nvcnt() {
 ```
 
 
-## `nvmm`
+## `nvmm`, multi-node
 
 Running on a single node, or on all nodes.
 
@@ -135,3 +135,21 @@ NODE gb-nvl-027-compute09
 ```
 
 The `699-2G548-0201-TS2` behaves differently (has an 8g MIG profile, and allows for four simultaneous 2g.47gb instances).
+
+##### Memory utilization, temperature (reflects MIG usage)
+
+```
+watch -n2 './nvmm all nvidia-smi --query-gpu=memory.used,temperature.gpu --format=csv'
+```
+
+##### List processes, including on MIG devices
+
+```
+watch -n4 './nvmm all sh -c "nvidia-smi | grep -v "==" | grep -v -- "---" | grep -A10 Processes"'
+```
+
+##### Show MIG enabled 
+
+```
+watch -n5 './nvmm all nvidia-smi --query-gpu=index,mig.mode.current --format=csv' 
+```
