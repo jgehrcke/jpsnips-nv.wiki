@@ -96,3 +96,42 @@ nvcnt() {
   kubectl -n gpu-operator exec -it "$pod" -- "$@"
 }
 ```
+
+
+## `nvmm`
+
+Running on a single node, or on all nodes.
+
+##### Inspect board part number:
+
+```
+± ./nvmm all sh -c "nvidia-smi -q | grep 'Board Part Number'"
+run on all nodes in parallel ... 
+done
+
+NODE gb-nvl-027-compute06
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+
+NODE gb-nvl-027-compute07
+    Board Part Number                     : 699-2G548-0201-TS2
+    Board Part Number                     : 699-2G548-0201-TS2
+    Board Part Number                     : 699-2G548-0201-TS2
+    Board Part Number                     : 699-2G548-0201-TS2
+
+NODE gb-nvl-027-compute08
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+
+NODE gb-nvl-027-compute09
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+    Board Part Number                     : 699-2G548-0201-TS3
+```
+
+The `699-2G548-0201-TS2` behaves differently (has an 8g MIG profile, and allows for four simultaneous 2g.47gb instances).
