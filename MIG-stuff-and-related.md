@@ -153,3 +153,9 @@ watch -n4 './nvmm all sh -c "nvidia-smi | grep -v "==" | grep -v -- "---" | grep
 ```
 watch -n5 './nvmm all nvidia-smi --query-gpu=index,mig.mode.current --format=csv' 
 ```
+
+##### All MIG devices (per node, per GPU)
+
+```
+watch -n2 './nvmm all nvidia-smi -L'
+```
